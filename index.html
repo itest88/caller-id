@@ -121,6 +121,15 @@ dialog::backdrop{background:#0008}
     </div>
     <p class="note">لاستعادة النسخة: قسم «استيراد» ← اختر الملف.</p>
   </div>
+  <div class="card" style="margin-top:12px">
+    <div class="row" style="justify-content:space-between;align-items:baseline">
+      <b>الإصدار</b><span id="ver" class="stat" dir="ltr"></span>
+    </div>
+    <details style="margin-top:6px">
+      <summary>ما الجديد</summary>
+      <div id="log" class="list"></div>
+    </details>
+  </div>
 </section>
 </main>
 
@@ -449,6 +458,16 @@ $('wipe').addEventListener('click', () => ready() && confirmBox('حذف كل ا�
   const b = [...new Set([...entries.keys()].map(bucketOf))];
   entries.clear(); save(b); render();
 }));
+
+// ---- رقم الإصدار: عند أي إضافة جديدة زِد الرقم وأضف سطراً في أول القائمة، وغيّر VERSION في sw.js لنفس الرقم
+const CHANGELOG = [
+  ['1.2.0', '2026-12-16', 'إظهار رقم الإصدار وسجل التحديثات في الإعدادات.'],
+  ['1.1.0', '2026-12-16', 'استيراد جهات الاتصال من ملفات VCF.'],
+  ['1.0.0', '2026-12-16', 'الإصدار الأول: البحث برقم المتصل، أكثر من اسم للرقم، استيراد CSV، ونسخة احتياطية.'],
+];
+$('ver').textContent = CHANGELOG[0][0];
+$('log').innerHTML = CHANGELOG.map(([v, d, t]) =>
+  `<div class="item" style="display:block"><b dir="ltr">${v}</b> <span class="note">${d}</span><div>${esc(t)}</div></div>`).join('');
 
 // ---- start
 mode = 'local'; loadLocal(); render();
