@@ -1,5 +1,5 @@
 // يجعل الصفحة تعمل بدون إنترنت بعد أول فتح. غيّر VERSION عند كل تحديث.
-const VERSION = 'caller-v2.0.0'; // نفس رقم الإصدار في index.html
+const VERSION = 'caller-v2.1.0'; // نفس رقم الإصدار في index.html
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));

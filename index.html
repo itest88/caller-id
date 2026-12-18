@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>من المتصل؟</title>
+<title>منو المتصل؟</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0a2540">
+<meta name="theme-color" content="#2a1065">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="من المتصل">
+<meta name="apple-mobile-web-app-title" content="منو المتصل">
 <meta name="claude:search" content="أداة شخصية للبحث عن اسم صاحب رقم هاتف في قاعدة بيانات خاصة. تلصق الرقم فتظهر كل الأسماء المسجلة عليه، وتضيف أسماء أو تستورد ملف CSV. تشبه تطبيقات كشف هوية المتصل، بواجهة عربية بسيطة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
   --ink:light-dark(#0a2540,#eaf4fb);
   --mute:light-dark(#5b7183,#9db8ca);
   --line:light-dark(#d7e3ee,#1d425f);
-  --brand:#2456d6; --teal:#009e8f; --acc:#ff3e7a; --danger:#d92d20;
+  --brand:#4338ca; --teal:#0d9488; --acc:#ff3e7a; --danger:#d92d20;
   --shadow:0 10px 30px light-dark(rgba(10,37,64,.10),rgba(0,0,0,.38));
   --shadow-sm:0 3px 12px light-dark(rgba(10,37,64,.07),rgba(0,0,0,.30));
   --r:20px;
@@ -54,7 +54,7 @@ h1{font-size:clamp(28px,7vw,38px);line-height:1.15;margin:0;font-weight:700;lett
 .dial{
   position:relative;overflow:hidden;isolation:isolate;
   color:#fff;border-radius:26px;padding:22px 20px 18px;display:grid;gap:14px;
-  background:linear-gradient(135deg,#081c33 0%,#123a6d 55%,#0a5a60 115%);
+  background:linear-gradient(135deg,#2a1065 0%,#4338ca 55%,#0d9488 115%);
   box-shadow:0 22px 44px rgba(8,28,51,.34);
 }
 .dial::before,.dial::after{content:"";position:absolute;border-radius:50%;z-index:-1}
@@ -137,7 +137,7 @@ button.danger:hover{background:light-dark(#fef3f2,#3a1712)}
   background:transparent;color:var(--mute);font-size:12.5px;box-shadow:none}
 .tabs button svg{width:23px;height:23px}
 .tabs button:hover{color:var(--ink);box-shadow:none}
-.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#123a6d,#0a5a60);color:#fff;
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#4338ca,#0d9488);color:#fff;
   box-shadow:0 8px 18px rgba(10,60,90,.35)}
 .tabs button[aria-pressed=true] svg{color:#2ee6c8}
 
@@ -218,7 +218,7 @@ dialog .num{font-size:16px}
 <header class="appbar">
   <img class="logo" src="icons/icon.svg" alt="" width="58" height="58">
   <div>
-    <h1>من المتصل؟</h1>
+    <h1>منو المتصل؟</h1>
     <p class="sub">الصق الرقم الذي اتصل بك لترى كل الأسماء المسجلة عليه في قاعدتك.</p>
   </div>
 </header>
@@ -636,6 +636,7 @@ $('wipe').addEventListener('click', () => ready() && confirmBox('حذف كل ا�
 
 // ---- رقم الإصدار: عند أي إضافة جديدة زِد الرقم وأضف سطراً في أول القائمة، وغيّر VERSION في sw.js لنفس الرقم
 const CHANGELOG = [
+  ['2.1.0', '2026-12-19', 'تغيّر اسم الموقع إلى «منو المتصل؟» مع أيقونة جديدة — وبياناتك المحفوظة تبقى كما هي.'],
   ['2.0.0', '2026-12-19', 'إعادة تصميم احترافية كاملة للواجهة: هوية وأيقونة جديدة، شريط تنقل سفلي، بطاقة بحث بارزة، ووضعان فاتح وداكن — مع بقاء بياناتك كما هي.'],
   ['1.2.0', '2026-12-16', 'إظهار رقم الإصدار وسجل التحديثات في الإعدادات.'],
   ['1.1.0', '2026-12-16', 'استيراد جهات الاتصال من ملفات VCF.'],
